@@ -1,0 +1,148 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f9f9f9;
+    color: #333;
+}
+
+/* Topo */
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: #a5662a;
+    color: #fff;
+}
+
+.topo .logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.topo .busca {
+    flex: 1;
+    display: flex;
+    margin: 0 10px;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.topo .busca input {
+    flex: 1;
+    border: none;
+    padding: 8px 10px;
+    outline: none;
+    font-size: 14px;
+}
+
+.topo .busca button {
+    background: none;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    color: #a5662a;
+    font-size: 18px;
+}
+
+.topo .avatar img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Conteúdo Explorar */
+.explorar {
+    padding: 15px;
+}
+
+.explorar h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* Grid de produtos */
+.produtos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.produto {
+    display: block;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease;
+}
+
+.produto:hover {
+    transform: scale(1.02);
+}
+
+.produto img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+.produto .info {
+    padding: 8px;
+}
+
+.produto .info .nome {
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #444;
+}
+
+.produto .info .preco {
+    font-size: 14px;
+    font-weight: bold;
+    color: #a5662a;
+}
+
+/* Rodapé fixo */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    background: #a5662a;
+    padding: 8px 0;
+}
+
+.bottom-nav a {
+    flex: 1;
+    text-align: center;
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.bottom-nav a i {
+    font-size: 18px;
+}
+
+.bottom-nav a.ativo {
+    color: #ffda95;
+}

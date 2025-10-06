@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revestir - Início</title>
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v3.0.6/css/line.css">
+    <link rel="stylesheet" href="inicio.css">
+    <script src="inicio.js" defer></script>
+    
+    <style>
+        /* ESTILO APENAS PARA O RODAPÉ NOVO */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            background: #fff;
+            padding: 12px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .bottom-nav a {
+            color: #666;
+            text-decoration: none;
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: color 0.3s;
+        }
+
+        .bottom-nav a.ativo {
+            color: #c96;
+        }
+
+        .bottom-nav i {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .badge-carrinho {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #c96;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho com logo e pesquisa -->
+    <header class="top-bar">
+        <div class="logo">RV</div>
+        <div class="search-bar">
+            <input type="text" placeholder="O que você procura?">
+        <button><i class="uil uil-search"></i></button>
+        </div>
+        <a href="#" class="perfil">
+            <img src="img/perfil.png" alt="Perfil">
+        </a>
+    </header>
+
+    <!-- Categorias -->
+    <section class="categorias">
+        <h2>Categorias</h2>
+        <div class="botoes-categorias">
+            <a href="#">Tudo</a>
+            <a href="#">Roupas</a>
+            <a href="#">Sapatos</a>
+            <a href="#">Outros</a>
+        </div>
+    </section>
+
+<!-- Banner -->
+<section class="banner">
+    <div class="banner-item">
+        <img src="img/banner1.png" alt="Banner 1">
+    </div>
+    <div class="banner-item">
+        <img src="img/banner2.png" alt="Banner 2">
+    </div>
+</section>
+
+    <!-- Recomendados -->
+    <section class="recomendado">
+        <h2>Recomendado</h2>
+        <div class="produtos">
+            <a href="#" class="produto">
+                <img src="img/bota.webp" alt="Moletom">
+            </a>
+            <a href="#" class="produto">
+                <img src="img/camera.webp" alt="Bota">
+            </a>
+            <a href="#" class="produto">
+                <img src="img/discoquuen.webp" alt="Discoqueen">
+            </a>
+            <a href="#" class="produto">
+                <img src="img/moleton.webp" alt="Câmera">
+            </a>
+        </div>
+    </section>
+    <br>
+    <br>
+    <br>
+    <br>
+    <!-- Barra inferior ATUALIZADA -->
+    <nav class="bottom-nav">
+        <a href="inicio.html" class="ativo">
+            <i class="uil uil-estate"></i>
+            <span>Início</span>
+        </a>
+        <a href="explorar.html">
+            <i class="uil uil-search"></i>
+            <span>Explorar</span>
+        </a>
+        <a href="carrinho.html" class="nav-item">
+            <i class="uil uil-shopping-cart"></i>
+            <span>Carrinho</span>
+            <span class="badge-carrinho" id="carrinho-badge">0</span>
+        </a>
+        <a href="perfil.html">
+            <i class="uil uil-user"></i>
+            <span>Perfil</span>
+        </a>
+    </nav>
+
+    <script>
+        // Script APENAS para o badge do carrinho
+        function atualizarBadgeCarrinho() {
+            let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            let totalItens = carrinho.length;
+            let badge = document.getElementById("carrinho-badge");
+            if (badge) {
+                badge.textContent = totalItens;
+            }
+        }
+
+        // Atualiza o badge quando a página carrega
+        document.addEventListener('DOMContentLoaded', function() {
+            atualizarBadgeCarrinho();
+        });
+    </script>
+</body>
+</html>

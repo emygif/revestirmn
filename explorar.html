@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorar</title>
+    <link rel="stylesheet" href="explorar.css">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+    
+    <style>
+        /* ESTILO APENAS PARA O RODAPÉ NOVO */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            background: #fff;
+            padding: 16px 0; /* Aumentei o padding */
+            box-shadow: 0 -3px 15px rgba(0,0,0,0.1); /* Sombra mais forte */
+            z-index: 100;
+        }
+
+        .bottom-nav a {
+            color: #666;
+            text-decoration: none;
+            font-size: 13px; /* Fonte um pouco maior */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: color 0.3s;
+        }
+
+        .bottom-nav a.active {
+            color: #c96;
+        }
+
+        .bottom-nav i {
+            font-size: 26px; /* Ícone maior */
+            margin-bottom: 6px; /* Mais espaço entre ícone e texto */
+        }
+
+        .badge-carrinho {
+            position: absolute;
+            top: 0px;  /* Colado no topo */
+            right: 12px; /* Mais próximo do ícone */
+            background: #c96;
+            color: white;
+            border-radius: 50%;
+            width: 18px;  /* Tamanho original */
+            height: 18px; /* Tamanho original */
+            font-size: 11px; /* Fonte um pouco maior */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border: 2px solid white; /* Borda branca para destacar */
+        }
+
+        .nav-item {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <!-- Topo -->
+    <header class="topo">
+        <div class="logo">RV</div>
+        <div class="busca">
+            <input type="text" placeholder="O que você procura?">
+            <button><i class="uil uil-search"></i></button>
+        </div>
+        <div class="avatar">
+            <img src="imgex/perfil.png" alt="Perfil">
+        </div>
+    </header>
+
+    <!-- Conteúdo Explorar -->
+    <main class="explorar">
+        <h2>Explorar</h2>
+        <div class="produtos">
+            <!-- Produto 1 -->
+            <a href="de-jaqueta.html" class="produto">
+                <img src="imgex/jaqueta.png" alt="Jaqueta">
+                <div class="info">
+                    <p class="nome">Jaqueta</p>
+                    <p class="preco">R37,90</p>
+                </div>
+            </a>
+
+            <!-- Produto 2 -->
+            <a href="de-sandalia.html" class="produto">
+                <img src="imgex/sandalia branca.png" alt="Sandália Branca">
+                <div class="info">
+                    <p class="nome">Sandália Branca</p>
+                    <p class="preco">R$30</p>
+                </div>
+            </a>
+
+            <!-- Produto 3 -->
+            <a href="de-mp3.html" class="produto">
+                <img src="imgex/Mp3.webp" alt="Mp3">
+                <div class="info">
+                    <p class="nome">Mp3 com Fone de Ouvido</p>
+                    <p class="preco">R$79.90</p>
+                </div>
+            </a>
+
+            <!-- Produto 4 -->
+            <a href="de-vestido.html" class="produto">
+                <img src="imgex/vestido de festa.jpg" alt="vestido de festa">
+                <div class="info">
+                    <p class="nome">Vestido de Festa</p>
+                    <p class="preco">R$30</p>
+                </div>
+            </a>
+
+             <!-- Produto 5 -->
+            <a href="de-cutorno.html" class="produto">
+                <img src="imgex/cutorno cano alto.png" alt="cutorno cano alto">
+                <div class="info">
+                    <p class="nome">Cutorno Cano Alto</p>
+                    <p class="preco">R$50.90</p>
+                </div>
+            </a>
+
+             <!-- Produto 6 -->
+            <a href="de-poliester.html" class="produto">
+                <img src="imgex/Moletom Poliester.png" alt="Moletom Poliester">
+                <div class="info">
+                    <p class="nome">Moletom Poliester</p>
+                    <p class="preco">R$54</p>
+                </div>
+            </a>
+        </div>
+    </main>
+    <br>
+    <br>
+    <br>
+    <br>
+    <!-- Rodapé ATUALIZADO -->
+    <nav class="bottom-nav">
+        <a href="inicio.html"><i class="uil uil-estate"></i><span>Início</span></a>
+        <a href="explorar.html" class="active"><i class="uil uil-search"></i><span>Explorar</span></a>
+        <a href="carrinho.html" class="nav-item">
+            <i class="uil uil-shopping-cart"></i>
+            <span>Carrinho</span>
+            <span class="badge-carrinho" id="carrinho-badge">0</span>
+        </a>
+        <a href="perfil.html"><i class="uil uil-user"></i><span>Perfil</span></a>
+    </nav>
+
+    <script src="explorar.js"></script>
+    
+    <script>
+        // Script APENAS para o badge do carrinho
+        function atualizarBadgeCarrinho() {
+            let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            let totalItens = carrinho.length;
+            let badge = document.getElementById("carrinho-badge");
+            if (badge) {
+                badge.textContent = totalItens;
+            }
+        }
+
+        // Atualiza o badge quando a página carrega
+        document.addEventListener('DOMContentLoaded', function() {
+            atualizarBadgeCarrinho();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vestido Azul de Festa - Brechó Online</title>
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .produto-detalhe {
+      padding: 20px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .produto-imagem {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 12px;
+      margin: 0 auto 20px;
+      display: block;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .produto-titulo {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .descricao {
+      font-size: 16px;
+      margin-bottom: 15px;
+      color: #555;
+    }
+
+    .preco {
+      margin: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .preco-atual {
+      font-size: 28px;
+      font-weight: bold;
+      color: #c96;
+    }
+
+    .preco-antigo {
+      font-size: 18px;
+      color: #999;
+      text-decoration: line-through;
+    }
+
+    .desconto {
+      background: #c96;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .info-peca-unica {
+      background: #f8f8f8;
+      border-left: 4px solid #c96;
+      padding: 10px 15px;
+      margin: 20px 0;
+      border-radius: 4px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .botoes {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 25px;
+    }
+
+    .botoes button {
+      flex: 1;
+      max-width: 200px;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .comprar {
+      background: #c96;
+      color: white;
+    }
+
+    .carrinho {
+      background: #333;
+      color: white;
+    }
+
+    .comprar:hover {
+      background: #b85;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+    }
+
+    .carrinho:hover {
+      background: #222;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+    }
+
+    .caracteristicas {
+      margin-top: 25px;
+      padding: 15px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .caracteristicas h3 {
+      margin-bottom: 10px;
+      color: #333;
+      font-size: 18px;
+    }
+
+    .caracteristicas ul {
+      padding-left: 20px;
+    }
+
+    .caracteristicas li {
+      margin-bottom: 8px;
+      color: #555;
+    }
+
+    .detalhes-vestido {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .detalhe-item {
+      text-align: center;
+      padding: 12px;
+      background: #f0f8ff;
+      border-radius: 8px;
+      border-left: 4px solid #4a90e2;
+    }
+
+    .detalhe-item .valor {
+      font-weight: bold;
+      font-size: 16px;
+      color: #4a90e2;
+    }
+
+    .detalhe-item .label {
+      font-size: 12px;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    .tabela-tamanhos {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .tabela-tamanhos th, .tabela-tamanhos td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .tabela-tamanhos th {
+      background-color: #f2f2f2;
+    }
+
+    .tamanho-selecionado {
+      background-color: #c96;
+      color: white;
+      font-weight: bold;
+    }
+
+    .ocasiao {
+      background: #e8f4e8;
+      border-left: 4px solid #4CAF50;
+      padding: 12px 15px;
+      margin: 15px 0;
+      border-radius: 4px;
+    }
+
+    .ocasiao h4 {
+      color: #4CAF50;
+      margin-bottom: 5px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      background: #fff;
+      padding: 12px 0;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+
+    .bottom-nav a {
+      color: #666;
+      text-decoration: none;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: color 0.3s;
+    }
+
+    .bottom-nav a.active {
+      color: #c96;
+    }
+
+    .bottom-nav i {
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .badge-carrinho {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: #c96;
+      color: white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .header {
+      text-align: center;
+      padding: 15px;
+      background: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: 20px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <div class="header">
+    <h1>Brechó Vintage</h1>
+  </div>
+
+  <!-- Produto -->
+  <section class="produto-detalhe">
+    <img src="imgex/vestido de festa.jpg" alt="Vestido Azul de Festa" class="produto-imagem">
+
+    <h2 class="produto-titulo">Vestido Azul de Festa</h2>
+    
+    <p class="descricao">
+      Lindo vestido azul de festa, modelo simples e elegante. Perfeito para ocasiões especiais, formaturas, festas e eventos sociais. Peça única em ótimo estado de conservação.
+    </p>
+
+    <div class="preco">
+      <span class="preco-atual">R$ 30,00</span>
+      <span class="preco-antigo">R$ 55,00</span>
+      <span class="desconto">-45%</span>
+    </div>
+
+    <div class="info-peca-unica">
+      ⚠️ Peça única de brechó - Produto em estoque limitado
+    </div>
+
+    <div class="detalhes-vestido">
+      <div class="detalhe-item">
+        <div class="valor">M</div>
+        <div class="label">Tamanho</div>
+      </div>
+      <div class="detalhe-item">
+        <div class="valor">Viscose</div>
+        <div class="label">Material</div>
+      </div>
+      <div class="detalhe-item">
+        <div class="valor">Midi</div>
+        <div class="label">Comprimento</div>
+      </div>
+      <div class="detalhe-item">
+        <div class="valor">Azul Royal</div>
+        <div class="label">Cor</div>
+      </div>
+    </div>
+
+    <div class="ocasiao">
+      <h4>💫 Ocasiões Perfeitas:</h4>
+      <p>• Festas de formatura</p>
+      <p>• Aniversários especiais</p>
+      <p>• Jantares românticos</p>
+      <p>• Eventos sociais</p>
+      <p>• Noites especiais</p>
+    </div>
+
+    <div class="caracteristicas">
+      <h3>Características:</h3>
+      <ul>
+        <li>Material: Viscose de alta qualidade</li>
+        <li>Cor: Azul royal vibrante</li>
+        <li>Estado: Semi-novo - Excelente estado</li>
+        <li>Estilo: Festa/Elegante</li>
+        <li>Comprimento: Midi (abaixo do joelho)</li>
+        <li>Decote: Canoa</li>
+        <li>Manga: Curta</li>
+        <li>Silhueta: A-line (evasê)</li>
+        <li>Fecho: Zíper nas costas</li>
+        <li>Tamanho: M (veste 40-42)</li>
+      </ul>
+
+      <h3 style="margin-top: 15px;">Tabela de Tamanhos:</h3>
+      <table class="tabela-tamanhos">
+        <tr>
+          <th>Tamanho</th>
+          <th>Busto</th>
+          <th>Cintura</th>
+          <th>Quadril</th>
+        </tr>
+        <tr>
+          <td>P</td>
+          <td>84-88cm</td>
+          <td>64-68cm</td>
+          <td>88-92cm</td>
+        </tr>
+        <tr class="tamanho-selecionado">
+          <td>M</td>
+          <td>88-92cm</td>
+          <td>68-72cm</td>
+          <td>92-96cm</td>
+        </tr>
+        <tr>
+          <td>G</td>
+          <td>92-96cm</td>
+          <td>72-76cm</td>
+          <td>96-100cm</td>
+        </tr>
+      </table>
+
+      <h3 style="margin-top: 20px;">Instruções de Cuidado:</h3>
+      <ul>
+        <li>Lavar à mão com água fria</li>
+        <li>Não usar alvejante</li>
+        <li>Secar à sombra</li>
+        <li>Passar com ferro morno</li>
+        <li>Guardar pendurado</li>
+      </ul>
+    </div>
+
+    <div class="botoes">
+      <button class="carrinho" id="addCarrinho">Adicionar ao carrinho</button>
+    </div>
+  </section>
+  <br>
+  <br>
+  <br>
+  <br>
+  <!-- Rodapé -->
+  <nav class="bottom-nav">
+    <a href="inicio.html"><i class="uil uil-estate"></i><span>Início</span></a>
+    <a href="explorar.html"><i class="uil uil-search"></i><span>Explorar</span></a>
+    <a href="carrinho.html" class="nav-item">
+      <i class="uil uil-shopping-cart"></i>
+      <span>Carrinho</span>
+      <span class="badge-carrinho" id="carrinho-badge">0</span>
+    </a>
+    <a href="perfil.html"><i class="uil uil-user"></i><span>Perfil</span></a>
+  </nav>
+
+  <script>
+    // Atualiza o badge do carrinho
+    function atualizarBadgeCarrinho() {
+      let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+      let totalItens = carrinho.length;
+      document.getElementById("carrinho-badge").textContent = totalItens;
+    }
+
+    // Adiciona produto ao carrinho
+    document.getElementById("addCarrinho").addEventListener("click", () => {
+      const produto = {
+        id: "vestido-azul-festa", // ID único para identificar o produto
+        nome: "Vestido Azul de Festa",
+        preco: 30.00,
+        imagem: "imgex/vestido de festa.jpg",
+        quantidade: 1, // Sempre 1, pois é peça única
+        tamanho: "M"
+      };
+
+      // Pega carrinho salvo
+      let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+      // Verifica se já tem o produto pelo ID (não pode adicionar duas vezes, pois é peça única)
+      const index = carrinho.findIndex(item => item.id === produto.id);
+      if (index >= 0) {
+        alert("Esta peça já está no seu carrinho! Como é uma peça única de brechó, você não pode adicioná-la mais de uma vez.");
+      } else {
+        // Adiciona o produto ao carrinho
+        carrinho.push(produto);
+        // Salva no localStorage
+        localStorage.setItem("carrinho", JSON.stringify(carrinho));
+        alert("Vestido adicionado ao carrinho!");
+        atualizarBadgeCarrinho();
+      }
+    });
+
+    // Atualiza o badge quando a página carrega
+    document.addEventListener('DOMContentLoaded', atualizarBadgeCarrinho);
+  </script>
+</body>
+</html>

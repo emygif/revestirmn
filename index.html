@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ReVestir</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <!-- Logo -->
+            <div class="logo">
+                <div class="logo-icon">RV</div>
+                <h1>ReVestir</h1>
+                <p>Brechó Online</p>
+            </div>
+
+            <!-- Formulário de Login -->
+            <form class="login-form" id="loginForm">
+                <div class="input-group">
+                    <i class="uil uil-envelope"></i>
+                    <input type="email" id="email" placeholder="Seu e-mail" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="uil uil-lock"></i>
+                    <input type="password" id="senha" placeholder="Sua senha" required>
+                    <button type="button" class="toggle-password" id="togglePassword">
+                        <i class="uil uil-eye"></i>
+                    </button>
+                </div>
+
+                <div class="options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="lembrar">
+                        <span class="checkmark"></span>
+                        Lembrar de mim
+                    </label>
+                    <a href="#" class="forgot-password">Esqueci a senha</a>
+                </div>
+
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <span class="btn-text">Entrar</span>
+                    <div class="loading-spinner" style="display: none;">
+                        <i class="uil uil-spinner uil-spin"></i>
+                    </div>
+                </button>
+            </form>
+
+            <!-- Cadastro -->
+            <div class="signup-section">
+                <p>Não tem uma conta? <a href="#" class="signup-link">Cadastre-se</a></p>
+            </div>
+
+            <!-- Divisor -->
+            <div class="divider">
+                <span>ou entre com</span>
+            </div>
+        </div>
+
+        <!-- Modal de Cadastro -->
+        <div class="modal" id="cadastroModal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>Criar Conta</h2>
+                <form class="cadastro-form" id="cadastroForm">
+                    <div class="input-group">
+                        <i class="uil uil-user"></i>
+                        <input type="text" id="nomeCompleto" placeholder="Nome completo" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="uil uil-envelope"></i>
+                        <input type="email" id="emailCadastro" placeholder="E-mail" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="uil uil-lock"></i>
+                        <input type="password" id="senhaCadastro" placeholder="Senha" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="uil uil-lock-alt"></i>
+                        <input type="password" id="confirmarSenha" placeholder="Confirmar senha" required>
+                    </div>
+                    <button type="submit" class="cadastro-btn">Criar Conta</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

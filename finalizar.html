@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra - ReVestir</title>
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #fafafa;
+            color: #333;
+            padding-bottom: 80px;
+        }
+
+        .header {
+            background: white;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .titulo {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .voltar {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #333;
+            text-decoration: none;
+            font-size: 20px;
+        }
+
+        .container {
+            padding: 15px;
+        }
+
+        .secao {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .titulo-secao {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .resumo-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .resumo-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #f0f0f0;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .opcoes-pagamento {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .opcao-pagamento {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #f0f0f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .opcao-pagamento.selecionada {
+            border-color: #c96;
+            background: #fff9f0;
+        }
+
+        .opcao-pagamento input {
+            margin-right: 12px;
+        }
+
+        .icone-pagamento {
+            margin-right: 12px;
+            font-size: 24px;
+            color: #666;
+        }
+
+        .info-pagamento {
+            flex: 1;
+        }
+
+        .nome-pagamento {
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .desc-pagamento {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .pix-container {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background: #f8f8f8;
+            border-radius: 12px;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .pix-container.ativo {
+            display: block;
+        }
+
+        .qrcode {
+            width: 200px;
+            height: 200px;
+            background: white;
+            margin: 0 auto 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .qrcode img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .chave-pix {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 14px;
+            word-break: break-all;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .chave-pix:hover {
+            background: #f9f9f9;
+        }
+
+        .botao-copiar {
+            background: #c96;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .botao-copiar:hover {
+            background: #b85;
+        }
+
+        .botao-copiar.copiado {
+            background: #4CAF50;
+        }
+
+        .instrucoes {
+            font-size: 12px;
+            color: #666;
+            margin-top: 15px;
+            line-height: 1.4;
+            text-align: left;
+        }
+
+        .botao-confirmar {
+            background: #c96;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 20px;
+            transition: background 0.3s ease;
+        }
+
+        .botao-confirmar:hover {
+            background: #b85;
+        }
+
+        .botao-confirmar:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            background: #fff;
+            padding: 12px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .bottom-nav a {
+            color: #666;
+            text-decoration: none;
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: color 0.3s;
+        }
+
+        .bottom-nav a.active {
+            color: #c96;
+        }
+
+        .bottom-nav i {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .badge-carrinho {
+            position: absolute;
+            top: -2px;
+            right: 8px;
+            background: #c96;
+            color: white;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .carrinho-vazio {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+
+        .carrinho-vazio i {
+            font-size: 48px;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.ativo {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header class="header">
+        <a href="carrinho.html" class="voltar">
+            <i class="uil uil-arrow-left"></i>
+        </a>
+        <h1 class="titulo">Finalizar Compra</h1>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <div class="container">
+        <!-- Resumo do Pedido -->
+        <section class="secao">
+            <h2 class="titulo-secao">Resumo do Pedido</h2>
+            <div id="resumo-pedido">
+                <!-- Itens serão preenchidos via JavaScript -->
+            </div>
+            <div class="resumo-total">
+                <span>Total:</span>
+                <span id="total-pedido">R$ 0,00</span>
+            </div>
+        </section>
+
+        <!-- Forma de Pagamento -->
+        <section class="secao">
+            <h2 class="titulo-secao">Forma de Pagamento</h2>
+            <div class="opcoes-pagamento">
+                <label class="opcao-pagamento" for="pix">
+                    <input type="radio" id="pix" name="pagamento" value="pix">
+                    <i class="uil uil-qrcode-scan icone-pagamento"></i>
+                    <div class="info-pagamento">
+                        <div class="nome-pagamento">PIX</div>
+                        <div class="desc-pagamento">Pagamento instantâneo</div>
+                    </div>
+                </label>
+
+                <label class="opcao-pagamento" for="cartao">
+                    <input type="radio" id="cartao" name="pagamento" value="cartao">
+                    <i class="uil uil-credit-card icone-pagamento"></i>
+                    <div class="info-pagamento">
+                        <div class="nome-pagamento">Cartão de Crédito</div>
+                        <div class="desc-pagamento">Até 12x sem juros</div>
+                    </div>
+                </label>
+
+                <label class="opcao-pagamento" for="boleto">
+                    <input type="radio" id="boleto" name="pagamento" value="boleto">
+                    <i class="uil uil-bill icone-pagamento"></i>
+                    <div class="info-pagamento">
+                        <div class="nome-pagamento">Boleto Bancário</div>
+                        <div class="desc-pagamento">Pagamento em 1 dia útil</div>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Container PIX -->
+            <div class="pix-container" id="pix-container">
+                <h3>Pagamento via PIX</h3>
+                <div class="qrcode" id="qrcode-pix">
+                    <img src="img/qr.png" alt="QR Code PIX">
+                </div>
+                <div class="chave-pix" id="chave-pix" onclick="copiarChavePix()">
+                    <!-- Chave PIX será gerada aqui -->
+                </div>
+                <button class="botao-copiar" id="botao-copiar">
+                    <i class="uil uil-copy"></i> Copiar Chave PIX
+                </button>
+                <div class="instrucoes">
+                    <p><strong>Instruções:</strong></p>
+                    <p>1. Abra o app do seu banco</p>
+                    <p>2. Escolha pagar via PIX</p>
+                    <p>3. Escaneie o QR Code ou cole a chave PIX</p>
+                    <p>4. Confirme o pagamento</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="loading" id="loading">
+            <i class="uil uil-spinner uil-spin" style="font-size: 24px; color: #c96;"></i>
+            <p style="margin-top: 10px;">Processando pagamento...</p>
+        </div>
+
+        <button class="botao-confirmar" id="botao-confirmar" disabled>
+            Confirmar Pedido
+        </button>
+    </div>
+
+    <!-- Rodapé de Navegação -->
+    <nav class="bottom-nav">
+        <a href="inicio.html"><i class="uil uil-estate"></i><span>Início</span></a>
+        <a href="explorar.html"><i class="uil uil-search"></i><span>Explorar</span></a>
+        <a href="carrinho.html" class="nav-item">
+            <i class="uil uil-shopping-cart"></i>
+            <span>Carrinho</span>
+            <span class="badge-carrinho" id="carrinho-badge">0</span>
+        </a>
+        <a href="perfil.html">
+            <i class="uil uil-user"></i>
+            <span>Perfil</span>
+        </a>
+    </nav>
+
+    <script>
+        // Atualiza o badge do carrinho
+        function atualizarBadgeCarrinho() {
+            let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            let totalItens = carrinho.length;
+            let badge = document.getElementById("carrinho-badge");
+            if (badge) {
+                badge.textContent = totalItens;
+            }
+        }
+
+        // Carrega resumo do pedido
+        function carregarResumoPedido() {
+            let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            let resumo = document.getElementById('resumo-pedido');
+            let total = 0;
+
+            resumo.innerHTML = '';
+
+            // Verifica se carrinho está vazio
+            if (carrinho.length === 0) {
+                resumo.innerHTML = `
+                    <div class="carrinho-vazio">
+                        <i class="uil uil-shopping-cart"></i>
+                        <p>Seu carrinho está vazio</p>
+                    </div>
+                `;
+                document.getElementById('total-pedido').textContent = 'R$ 0,00';
+                document.getElementById('botao-confirmar').disabled = true;
+                return;
+            }
+
+            carrinho.forEach(produto => {
+                total += produto.preco * produto.quantidade;
+                resumo.innerHTML += `
+                    <div class="resumo-item">
+                        <span>${produto.nome} (${produto.quantidade}x)</span>
+                        <span>R$ ${(produto.preco * produto.quantidade).toFixed(2)}</span>
+                    </div>
+                `;
+            });
+
+            document.getElementById('total-pedido').textContent = 'R$ ' + total.toFixed(2);
+        }
+
+        // Gera chave PIX aleatória no formato correto
+        function gerarChavePix() {
+            // Gera um UUID aleatório (formato simplificado)
+            const uuid = 'xxxx-4xxx-yxxx-xxxx'.replace(/[xy]/g, function(c) {
+                const r = Math.random() * 16 | 0;
+                const v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+            
+            return uuid.toUpperCase();
+        }
+
+        // Mostra opção PIX quando selecionada
+        document.querySelectorAll('input[name="pagamento"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Remove seleção de todas as opções
+                document.querySelectorAll('.opcao-pagamento').forEach(opcao => {
+                    opcao.classList.remove('selecionada');
+                });
+
+                // Adiciona seleção na opção atual
+                this.closest('.opcao-pagamento').classList.add('selecionada');
+
+                // Habilita botão de confirmar
+                document.getElementById('botao-confirmar').disabled = false;
+
+                // Mostra container PIX se for a opção selecionada
+                if (this.value === 'pix') {
+                    const pixContainer = document.getElementById('pix-container');
+                    pixContainer.classList.add('ativo');
+                    
+                    // Gera chave PIX
+                    const chavePix = gerarChavePix();
+                    document.getElementById('chave-pix').textContent = chavePix;
+                    
+                    // Reseta botão copiar
+                    const botaoCopiar = document.getElementById('botao-copiar');
+                    botaoCopiar.classList.remove('copiado');
+                    botaoCopiar.innerHTML = '<i class="uil uil-copy"></i> Copiar Chave PIX';
+                } else {
+                    document.getElementById('pix-container').classList.remove('ativo');
+                }
+            });
+        });
+
+        // Copiar chave PIX
+        function copiarChavePix() {
+            const chavePix = document.getElementById('chave-pix').textContent;
+            const botaoCopiar = document.getElementById('botao-copiar');
+            
+            navigator.clipboard.writeText(chavePix).then(() => {
+                botaoCopiar.classList.add('copiado');
+                botaoCopiar.innerHTML = '<i class="uil uil-check"></i> Copiado!';
+                
+                setTimeout(() => {
+                    botaoCopiar.classList.remove('copiado');
+                    botaoCopiar.innerHTML = '<i class="uil uil-copy"></i> Copiar Chave PIX';
+                }, 3000);
+            }).catch(() => {
+                alert('Não foi possível copiar a chave PIX. Selecione e copie manualmente.');
+            });
+        }
+
+        // Finalizar pedido
+        function finalizarPedido() {
+            const formaPagamento = document.querySelector('input[name="pagamento"]:checked');
+            
+            if (!formaPagamento) {
+                alert('Por favor, selecione uma forma de pagamento.');
+                return;
+            }
+
+            // Mostra loading
+            document.getElementById('loading').classList.add('ativo');
+            document.getElementById('botao-confirmar').disabled = true;
+
+            // Simula processamento do pagamento
+            setTimeout(() => {
+                // Limpa carrinho após finalizar
+                localStorage.removeItem('carrinho');
+                
+                // Mensagem de sucesso baseada na forma de pagamento
+                let mensagem = '';
+                if (formaPagamento.value === 'pix') {
+                    mensagem = 'Pedido confirmado! Faça o pagamento PIX para finalizar sua compra.';
+                } else if (formaPagamento.value === 'cartao') {
+                    mensagem = 'Pedido confirmado! Pagamento no cartão processado com sucesso.';
+                } else {
+                    mensagem = 'Pedido confirmado! Boleto gerado com sucesso.';
+                }
+
+                alert(mensagem);
+                
+                // Redireciona para início
+                window.location.href = 'inicio.html';
+            }, 2000);
+        }
+
+        // Event listeners
+        document.getElementById('botao-copiar').addEventListener('click', copiarChavePix);
+        document.getElementById('botao-confirmar').addEventListener('click', finalizarPedido);
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            atualizarBadgeCarrinho();
+            carregarResumoPedido();
+        });
+    </script>
+</body>
+</html>

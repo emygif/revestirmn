@@ -1,0 +1,103 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f9f9f9;
+  color: #333;
+  padding-bottom: 60px; /* espaço pro rodapé */
+}
+
+/* Detalhe do produto */
+.produto-detalhe img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.produto-detalhe .info {
+  padding: 15px;
+  background: #fff;
+  border-radius: 15px 15px 0 0;
+  margin-top: -10px;
+}
+
+.produto-detalhe .descricao {
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.produto-detalhe .preco {
+  margin-bottom: 20px;
+}
+
+.preco-atual {
+  font-size: 20px;
+  font-weight: bold;
+  color: #a5662a;
+  margin-right: 10px;
+}
+
+.preco-antigo {
+  font-size: 14px;
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.botoes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.botoes button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.botoes .comprar {
+  background: #a5662a;
+  color: #fff;
+  font-weight: bold;
+}
+
+.botoes .carrinho {
+  background: #eee;
+  color: #333;
+  font-weight: bold;
+}
+
+/* Rodapé fixo */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  background: #a5662a;
+  padding: 8px 0;
+}
+
+.bottom-nav a {
+  flex: 1;
+  text-align: center;
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.bottom-nav a i {
+  font-size: 18px;
+}
